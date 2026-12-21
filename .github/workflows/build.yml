@@ -1,5 +1,4 @@
 name: build
-
 on:
   push:
   workflow_dispatch:
@@ -14,6 +13,11 @@ jobs:
         run: |
           ZIP=$(find . -maxdepth 2 -name '*.zip' | head -n 1)
           unzip -q "$ZIP"
+
+      - name: Fix API for 1.21.4
+        run: |
+          find . -name "*.java" -exec sed -i 's/\.isFood()/.contains(net.minecraft.component.DataComponentTypes.FOOD)/g' {} +
+          find . -name "*.java" -exec sed -i 's/ctx\.setShaderColor/com.mojang.blaze3d.systems.RenderSystem.setShaderColor/g' {} +
 
       - uses: actions/setup-java@v4
         with:
